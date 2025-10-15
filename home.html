@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gửi Feedback | FeeMi AI</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fafafa; padding: 40px; }
+    .form-box { max-width: 420px; margin: auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #333; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    input, textarea, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ddd; }
+    button { margin-top: 16px; width: 100%; background: #007bff; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Gửi đánh giá của bạn 💬</h2>
+    <form id="feedback-form">
+      <label>Tên khách hàng</label>
+      <input type="text" name="name" required>
+
+      <label>Sản phẩm</label>
+      <input type="text" name="product" placeholder="Ví dụ: Áo babydoll Kenco" required>
+
+      <label>Số sao</label>
+      <select name="rating" required>
+        <option value="">-- Chọn --</option>
+        <option value="5">⭐️⭐️⭐️⭐️⭐️ (Rất hài lòng)</option>
+        <option value="4">⭐️⭐️⭐️⭐️ (Tốt)</option>
+        <option value="3">⭐️⭐️⭐️ (Bình thường)</option>
+        <option value="2">⭐️⭐️ (Không hài lòng)</option>
+        <option value="1">⭐️ (Rất tệ)</option>
+      </select>
+
+      <label>Bình luận</label>
+      <textarea name="comment" rows="4" required></textarea>
+
+      <button type="submit">Gửi Feedback</button>
+    </form>
+    <p id="msg" style="text-align:center;margin-top:12px;color:green;font-weight:600;"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('feedback-form');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      msg.innerText = "Đang gửi...";
+      try {
+        const res = await fetch("https://ai-agent.nocoai.vn/webhook-test/7d5a24fc-81f6-4323-af3f-57bcc3dd6b92", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        });
+        msg.innerText = res.ok ? "Gửi thành công! Cảm ơn bạn 💖" : "Lỗi khi gửi, thử lại sau 😢";
+        form.reset();
+      } catch {
+        msg.innerText = "Không gửi được, kiểm tra kết nối mạng!";
+      }
+    });
+  </script>
+</body>
+</html>
